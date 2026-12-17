@@ -130,7 +130,7 @@ export default function App() {
   }, [threshold, dataset]);
 
   return (
-    <div className="min-h-screen bg-[#070b14] text-slate-100 font-sans flex flex-col selection:bg-cyan-500 selection:text-slate-950 relative overflow-x-hidden">
+    <div className="min-h-screen bg-[#070b14] text-slate-100 font-sans flex flex-col selection:bg-cyan-500 selection:text-slate-950 relative overflow-x-clip">
       {/* Background Animation Canvas */}
       <QuantumBackgroundCanvas />
 

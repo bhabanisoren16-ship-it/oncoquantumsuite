@@ -98,6 +98,16 @@ body::-webkit-scrollbar {
   display: none !important;
 }
 
+html,
+body {
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+input[type="range"] {
+  touch-action: pan-y;
+}
+
 .scrollbar-none {
   scrollbar-width: none;
   -ms-overflow-style: none;

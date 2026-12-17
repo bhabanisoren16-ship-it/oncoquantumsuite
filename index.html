@@ -159,7 +159,7 @@
     }
 
     html {
-      overflow-x: hidden;
+      overflow-x: clip;
       max-width: 100%;
     }
 
@@ -169,7 +169,7 @@
       color: var(--text-primary);
       min-height: 100vh;
       max-width: 100%;
-      overflow-x: hidden;
+      overflow-x: clip;
       line-height: 1.55;
       position: relative;
     }
@@ -239,8 +239,8 @@
         radial-gradient(circle at 50% 80%, rgba(15, 23, 42, 0.40) 0%, transparent 60%),
         radial-gradient(circle at 75% 70%, rgba(139, 92, 246, 0.11) 0%, transparent 48%),
         radial-gradient(circle at 20% 75%, rgba(16, 185, 129, 0.08) 0%, transparent 45%);
-      filter: blur(58px);
-      /* Background animation disabled */
+      /* Background blur & animation disabled for smooth GPU scrolling */
+      filter: none;
       animation: none;
     }
 
@@ -1416,17 +1416,15 @@
        Buttery Smooth Physics, Calming Ergonomics, Soft Glassmorphism, 60fps Touch
        ========================================================================== */
     @media (max-width: 768px) {
-      /* 1. Touch & Smooth Scrolling Foundation */
+      /* 1. Native Touch Scrolling Foundation (no trapped scroll containers or smooth-scroll fighting) */
       html, body {
-        -webkit-overflow-scrolling: touch;
-        overscroll-behavior-y: contain;
-        scroll-behavior: smooth;
+        overflow-x: clip !important;
         -webkit-tap-highlight-color: transparent;
       }
 
       body {
         /* Extra breathing room at bottom for mobile floating dock & iOS home indicator */
-        padding-bottom: calc(84px + env(safe-area-inset-bottom, 18px)) !important;
+        padding-bottom: calc(78px + env(safe-area-inset-bottom, 16px)) !important;
       }
 
       /* 2. Continuous Animation & Heavy Canvas Suppression (120Hz/60Hz jitter-free performance) */
@@ -1466,9 +1464,9 @@
         transform: none !important;
       }
 
-      /* Calming, static background glow with silky soft blur */
+      /* Calming, static background glow without heavy GPU blur */
       .ambient-background {
-        filter: blur(48px) !important;
+        filter: none !important;
         opacity: 0.75 !important;
       }
 
@@ -1491,9 +1489,9 @@
         gap: 12px !important;
         padding: 14px 16px !important;
         border-radius: 16px !important;
-        background: rgba(7, 11, 20, 0.90) !important;
-        backdrop-filter: blur(20px) !important;
-        -webkit-backdrop-filter: blur(20px) !important;
+        background: rgba(7, 11, 20, 0.96) !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
         border: 1px solid rgba(255, 255, 255, 0.08) !important;
         box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45) !important;
       }
@@ -1616,9 +1614,9 @@
         border-radius: 18px !important;
         gap: 18px !important;
         box-shadow: 0 10px 30px -8px rgba(0, 0, 0, 0.6) !important;
-        background: rgba(10, 16, 30, 0.85) !important;
-        backdrop-filter: blur(20px) !important;
-        -webkit-backdrop-filter: blur(20px) !important;
+        background: rgba(10, 16, 30, 0.96) !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
         border: 1px solid rgba(255, 255, 255, 0.09) !important;
         transform: none !important;
         transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
@@ -1979,18 +1977,18 @@
       /* 10. Mobile Floating Quick-Dock (Native Mobile Navigation) */
       .mobile-floating-dock {
         position: fixed !important;
-        bottom: max(14px, env(safe-area-inset-bottom, 14px)) !important;
-        left: 14px !important;
-        right: 14px !important;
+        bottom: max(10px, env(safe-area-inset-bottom, 10px)) !important;
+        left: 12px !important;
+        right: 12px !important;
         margin: 0 auto !important;
         max-width: 440px !important;
-        background: rgba(7, 11, 22, 0.88) !important;
-        backdrop-filter: blur(24px) !important;
-        -webkit-backdrop-filter: blur(24px) !important;
-        border: 1px solid rgba(255, 255, 255, 0.12) !important;
-        box-shadow: 0 12px 32px -4px rgba(0, 0, 0, 0.8), 0 0 18px rgba(14, 165, 233, 0.12) !important;
+        background: rgba(6, 10, 20, 0.96) !important;
+        backdrop-filter: blur(12px) !important;
+        -webkit-backdrop-filter: blur(12px) !important;
+        border: 1px solid rgba(255, 255, 255, 0.14) !important;
+        box-shadow: 0 12px 32px -4px rgba(0, 0, 0, 0.9), 0 0 18px rgba(14, 165, 233, 0.14) !important;
         border-radius: 9999px !important;
-        padding: 6px 8px !important;
+        padding: 5px 6px !important;
         display: flex !important;
         align-items: center !important;
         justify-content: space-between !important;
@@ -2102,11 +2100,19 @@
       }
 
       .card-header-bar {
-        flex-wrap: wrap !important;
+        flex-wrap: nowrap !important;
+        align-items: flex-start !important;
       }
 
       .card-badges {
-        justify-content: flex-start !important;
+        flex: 1 !important;
+        min-width: 0 !important;
+        justify-content: flex-end !important;
+      }
+
+      .chip-badge {
+        font-size: 0.64rem !important;
+        padding: 2px 7px !important;
       }
 
       .refresh-status-btn {

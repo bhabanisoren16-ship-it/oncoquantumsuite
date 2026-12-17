@@ -118,6 +118,8 @@ try {
       html, body {
         margin: 0;
         padding: 0;
+        overflow-x: clip;
+        max-width: 100%;
         background-color: #02040a;
         color: #f8fafc;
         font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;

@@ -89,6 +89,8 @@
       html, body {
         margin: 0;
         padding: 0;
+        overflow-x: clip;
+        max-width: 100%;
         background-color: #02040a;
         color: #f8fafc;
         font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
@@ -105,13 +107,13 @@
         // 1. Inject Stylesheet without CORS requirement
         var cssLink = document.createElement('link');
         cssLink.rel = 'stylesheet';
-        cssLink.href = assetPrefix + 'index-Cfbxfvln.css';
+        cssLink.href = assetPrefix + 'index-6ggtLKsT.css';
         cssLink.onerror = function() {
           // Fallback to relative path if absolute failed
-          if (cssLink.href !== './assets/index-Cfbxfvln.css') {
+          if (cssLink.href !== './assets/index-6ggtLKsT.css') {
             var fb = document.createElement('link');
             fb.rel = 'stylesheet';
-            fb.href = './assets/index-Cfbxfvln.css';
+            fb.href = './assets/index-6ggtLKsT.css';
             document.head.appendChild(fb);
           }
         };
@@ -120,13 +122,13 @@
         // 2. Inject Script with classic defer (runs on file:// without CORS rejection & on all servers)
         var appScript = document.createElement('script');
         appScript.defer = true;
-        appScript.src = assetPrefix + 'index-dVYO3nMu.js';
+        appScript.src = assetPrefix + 'index-Ba-VWbVr.js';
         appScript.onerror = function() {
           // Fallback to relative path if absolute failed
-          if (appScript.src !== './assets/index-dVYO3nMu.js') {
+          if (appScript.src !== './assets/index-Ba-VWbVr.js') {
             var fb = document.createElement('script');
             fb.defer = true;
-            fb.src = './assets/index-dVYO3nMu.js';
+            fb.src = './assets/index-Ba-VWbVr.js';
             document.head.appendChild(fb);
           }
         };

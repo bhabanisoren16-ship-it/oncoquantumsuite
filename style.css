@@ -145,6 +145,8 @@ html {
   font-size: 14px;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 body {
@@ -152,9 +154,16 @@ body {
   background-color: var(--bg-base);
   color: var(--text-primary);
   min-height: 100vh;
+  width: 100%;
+  max-width: 100%;
   line-height: 1.55;
-  overflow-x: hidden;
+  overflow-x: clip;
   background-image: radial-gradient(circle at 50% 0%, rgba(14, 165, 233, 0.05) 0%, transparent 65%);
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
 }
 
 button, input, select, textarea {
@@ -405,11 +414,18 @@ button {
   grid-template-columns: minmax(460px, 1fr) minmax(560px, 1.25fr);
   gap: 22px;
   align-items: stretch;
+  width: 100%;
+  max-width: 100%;
+}
+
+.dashboard-grid > * {
+  min-width: 0;
+  max-width: 100%;
 }
 
 @media (max-width: 1140px) {
   .dashboard-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -423,6 +439,8 @@ button {
   display: flex;
   flex-direction: column;
   height: 100%;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .panel-header {
@@ -1157,12 +1175,16 @@ button {
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   padding: 16px;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .block-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
   margin-bottom: 12px;
 }
 
@@ -2051,11 +2073,10 @@ span[id*="time"] {
    Buttery Smooth Ergonomics, Clean Panels, 48px Touch Targets
    ========================================================================== */
 @media (max-width: 768px) {
-  /* 1. Touch Foundation & Mobile Physics */
+  /* 1. Native Touch Scrolling Foundation (eliminates trapped scroll & bounce glitches) */
   html, body {
-    -webkit-overflow-scrolling: touch;
-    overscroll-behavior-y: contain;
-    scroll-behavior: smooth;
+    overflow-x: clip !important;
+    max-width: 100% !important;
     -webkit-tap-highlight-color: transparent;
   }
 
@@ -2096,14 +2117,16 @@ span[id*="time"] {
   }
 
   .ambient-background {
-    filter: blur(44px) !important;
+    filter: none !important;
     opacity: 0.75 !important;
   }
 
   /* 3. Layout & Header Responsive Polish */
   .app-layout {
     padding: 12px 10px 32px !important;
+    width: 100% !important;
     max-width: 100% !important;
+    overflow-x: clip !important;
   }
 
   .app-header {
@@ -2175,8 +2198,17 @@ span[id*="time"] {
 
   /* 4. Dashboard Grid & Panels */
   .dashboard-grid {
-    grid-template-columns: 1fr !important;
+    grid-template-columns: minmax(0, 1fr) !important;
     gap: 16px !important;
+  }
+
+  .panel,
+  .sub-block,
+  .result-block,
+  .cohort-benchmark-matrix-block,
+  .table-responsive {
+    min-width: 0 !important;
+    max-width: 100% !important;
   }
 
   .panel {
@@ -2203,11 +2235,14 @@ span[id*="time"] {
 
   .input-inline-group {
     width: 100% !important;
+    flex-wrap: wrap !important;
   }
 
   .text-input-sm {
     min-height: 42px !important;
     font-size: 0.84rem !important;
+    max-width: 100% !important;
+    width: 100% !important;
   }
 
   #reset-baseline-btn {
@@ -2255,14 +2290,49 @@ span[id*="time"] {
     padding: 8px 10px !important;
   }
 
-  /* Biomarker Sliders Touch Surfaces */
-  .gene-slider-row {
-    padding: 10px 8px !important;
+  /* Biomarker Sliders Touch Surfaces (allow vertical page swipe over sliders) */
+  .gene-group-box {
+    padding: 12px 10px !important;
   }
 
-  .gene-slider-input {
-    height: 28px !important;
+  .slider-item,
+  .gene-slider-row {
+    padding: 10px 8px !important;
     touch-action: pan-y !important;
+  }
+
+  .gene-range-slider,
+  .gene-slider-input {
+    height: 6px !important;
+    margin: 10px 0 4px !important;
+    touch-action: pan-y !important;
+  }
+
+  .gene-range-slider::-webkit-slider-thumb {
+    width: 18px !important;
+    height: 18px !important;
+  }
+
+  .banner {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    padding: 14px 14px !important;
+  }
+
+  .banner-confidence-box {
+    width: 100% !important;
+    flex-direction: row !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    text-align: left !important;
+    padding-left: 0 !important;
+    padding-top: 10px !important;
+    border-left: none !important;
+    border-top: 1px solid var(--border-subtle) !important;
+  }
+
+  .conf-num {
+    font-size: 1.5rem !important;
   }
 
   /* Radar & Results */
@@ -2295,11 +2365,11 @@ span[id*="time"] {
 
 @media (max-width: 480px) {
   .app-layout {
-    padding: 8px 6px 24px !important;
+    padding: 10px 8px 24px !important;
   }
 
   .header-title {
-    font-size: 1.15rem !important;
+    font-size: 1.18rem !important;
   }
 
   .panel {
@@ -2307,7 +2377,25 @@ span[id*="time"] {
   }
 
   .quick-fill-buttons {
-    grid-template-columns: 1fr !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+
+  .tabs-nav {
+    gap: 4px !important;
+  }
+
+  .tab-btn {
+    padding: 8px 5px !important;
+    font-size: 0.70rem !important;
+    gap: 4px !important;
+    line-height: 1.2 !important;
+    text-align: center !important;
+  }
+
+  .tab-btn svg {
+    width: 13px !important;
+    height: 13px !important;
+    flex-shrink: 0 !important;
   }
 }
 
