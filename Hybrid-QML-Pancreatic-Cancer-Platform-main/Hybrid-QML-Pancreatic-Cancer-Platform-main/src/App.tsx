@@ -181,7 +181,7 @@ export default function App() {
               QuantumPancreas Hybrid QML Platform &bull; PennyLane + Scikit-Learn + Gemini
             </span>
           </div>
-          <div className="flex items-center space-x-4 text-slate-400">
+          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-slate-400">
             <span>Reference: Debernardi et al., PLoS Med 2020 (10.1371/journal.pmed.1003489)</span>
             <span className="text-cyan-400 font-mono">MIT License</span>
           </div>

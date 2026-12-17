@@ -105,13 +105,13 @@
         // 1. Inject Stylesheet without CORS requirement
         var cssLink = document.createElement('link');
         cssLink.rel = 'stylesheet';
-        cssLink.href = assetPrefix + 'index-_ol-VBe5.css';
+        cssLink.href = assetPrefix + 'index-Cfbxfvln.css';
         cssLink.onerror = function() {
           // Fallback to relative path if absolute failed
-          if (cssLink.href !== './assets/index-_ol-VBe5.css') {
+          if (cssLink.href !== './assets/index-Cfbxfvln.css') {
             var fb = document.createElement('link');
             fb.rel = 'stylesheet';
-            fb.href = './assets/index-_ol-VBe5.css';
+            fb.href = './assets/index-Cfbxfvln.css';
             document.head.appendChild(fb);
           }
         };
@@ -120,13 +120,13 @@
         // 2. Inject Script with classic defer (runs on file:// without CORS rejection & on all servers)
         var appScript = document.createElement('script');
         appScript.defer = true;
-        appScript.src = assetPrefix + 'index-c05gRJa8.js';
+        appScript.src = assetPrefix + 'index-dVYO3nMu.js';
         appScript.onerror = function() {
           // Fallback to relative path if absolute failed
-          if (appScript.src !== './assets/index-c05gRJa8.js') {
+          if (appScript.src !== './assets/index-dVYO3nMu.js') {
             var fb = document.createElement('script');
             fb.defer = true;
-            fb.src = './assets/index-c05gRJa8.js';
+            fb.src = './assets/index-dVYO3nMu.js';
             document.head.appendChild(fb);
           }
         };

@@ -21,19 +21,19 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, setActiveTab, thresho
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           {/* Brand & Mission */}
           <div className="flex items-center space-x-3">
-            <div className="h-10 w-10 rounded-xl bg-gradient-to-tr from-cyan-600 via-sky-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-sky-500/20 ring-1 ring-white/20">
+            <div className="h-10 w-10 shrink-0 rounded-xl bg-gradient-to-tr from-cyan-600 via-sky-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-sky-500/20 ring-1 ring-white/20">
               <Atom className="h-6 w-6 text-white animate-pulse" />
             </div>
-            <div>
-              <div className="flex items-center space-x-2">
-                <h1 className="text-lg font-bold text-slate-100 tracking-tight">
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                <h1 className="text-base sm:text-lg font-bold text-slate-100 tracking-tight">
                   QuantumPancreas <span className="text-cyan-400 font-mono text-xs px-2 py-0.5 rounded-full bg-cyan-950/70 border border-cyan-800">4-QUBIT QML</span>
                 </h1>
                 <span className="inline-flex items-center text-xs text-amber-400 bg-amber-950/50 border border-amber-800/60 rounded px-1.5 py-0.5 font-medium">
                   Early Pancreatic Cancer
                 </span>
               </div>
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-slate-400 mt-0.5">
                 Hybrid PennyLane VQC &bull; Debernardi Biomarkers (LYVE1, REG1B, TFF1) &bull; Gemini 3.8 Flash Explainability
               </p>
             </div>
