@@ -5,13 +5,23 @@
 
 
 /* Force Standard System OS Cursor */
-html, body {
+html,
+body {
   cursor: default !important;
 }
-a, button, [role="button"], select, .cursor-pointer, .btn-launch-primary, .tab-btn {
+
+a,
+button,
+[role="button"],
+select,
+.cursor-pointer,
+.btn-launch-primary,
+.tab-btn {
   cursor: pointer !important;
 }
-input, textarea {
+
+input,
+textarea {
   cursor: text !important;
 }
 
@@ -135,7 +145,9 @@ body::-webkit-scrollbar {
 /* ==========================================================================
    RESET & BASE
    ========================================================================== */
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
@@ -145,8 +157,6 @@ html {
   font-size: 14px;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: clip;
-  max-width: 100%;
 }
 
 body {
@@ -154,10 +164,7 @@ body {
   background-color: var(--bg-base);
   color: var(--text-primary);
   min-height: 100vh;
-  width: 100%;
-  max-width: 100%;
   line-height: 1.55;
-  overflow-x: clip;
   background-image: radial-gradient(circle at 50% 0%, rgba(14, 165, 233, 0.05) 0%, transparent 65%);
 }
 
@@ -166,7 +173,10 @@ a {
   color: inherit;
 }
 
-button, input, select, textarea {
+button,
+input,
+select,
+textarea {
   font-family: inherit;
   color: inherit;
 }
@@ -181,10 +191,13 @@ button {
    APPLICATION CONTAINER & AMBIENT ANIMATED BACKGROUND
    ========================================================================== */
 @keyframes ambientBreathe {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: scale(1) translate(0, 0);
     opacity: 0.85;
   }
+
   50% {
     transform: scale(1.1) translate(-20px, 15px);
     opacity: 1;
@@ -207,10 +220,10 @@ button {
 
 .ambient-background {
   position: fixed;
-  inset: -60px;
+  inset: 0;
   pointer-events: none;
   z-index: 0;
-  background: 
+  background:
     radial-gradient(circle at 18% 22%, rgba(14, 165, 233, 0.12) 0%, transparent 45%),
     radial-gradient(circle at 82% 28%, rgba(99, 102, 241, 0.12) 0%, transparent 50%),
     radial-gradient(circle at 50% 85%, rgba(15, 23, 42, 0.40) 0%, transparent 60%),
@@ -226,9 +239,11 @@ button {
 .app-layout {
   position: relative;
   z-index: 1;
+  width: 100%;
   max-width: 1580px;
   margin: 0 auto;
   padding: 20px 28px 48px;
+  overflow-x: clip;
 }
 
 /* Header */
@@ -333,8 +348,17 @@ button {
 }
 
 @keyframes pulse-glow {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.45; transform: scale(0.85); }
+
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.45;
+    transform: scale(0.85);
+  }
 }
 
 .cancer-pills-row {
@@ -364,15 +388,37 @@ button {
   display: inline-block;
 }
 
-.dot-brca { background-color: var(--color-brca); }
-.dot-luad { background-color: var(--color-luad); }
-.dot-pdac { background-color: var(--color-pdac); }
-.dot-normal { background-color: var(--color-normal); }
+.dot-brca {
+  background-color: var(--color-brca);
+}
 
-.tag-brca { color: var(--color-brca-light); }
-.tag-luad { color: var(--color-luad-light); }
-.tag-pdac { color: var(--color-pdac-light); }
-.tag-normal { color: var(--color-normal-light); }
+.dot-luad {
+  background-color: var(--color-luad);
+}
+
+.dot-pdac {
+  background-color: var(--color-pdac);
+}
+
+.dot-normal {
+  background-color: var(--color-normal);
+}
+
+.tag-brca {
+  color: var(--color-brca-light);
+}
+
+.tag-luad {
+  color: var(--color-luad-light);
+}
+
+.tag-pdac {
+  color: var(--color-pdac-light);
+}
+
+.tag-normal {
+  color: var(--color-normal-light);
+}
 
 /* Buttons */
 .btn-ghost-secondary {
@@ -418,7 +464,7 @@ button {
   max-width: 100%;
 }
 
-.dashboard-grid > * {
+.dashboard-grid>* {
   min-width: 0;
   max-width: 100%;
 }
@@ -610,10 +656,25 @@ button {
   background: var(--bg-surface-elevated);
 }
 
-.btn-preset.preset-brca:hover { border-color: var(--color-brca); color: var(--color-brca-light); }
-.btn-preset.preset-luad:hover { border-color: var(--color-luad); color: var(--color-luad-light); }
-.btn-preset.preset-pdac:hover { border-color: var(--color-pdac); color: var(--color-pdac-light); }
-.btn-preset.preset-normal:hover { border-color: var(--color-normal); color: var(--color-normal-light); }
+.btn-preset.preset-brca:hover {
+  border-color: var(--color-brca);
+  color: var(--color-brca-light);
+}
+
+.btn-preset.preset-luad:hover {
+  border-color: var(--color-luad);
+  color: var(--color-luad-light);
+}
+
+.btn-preset.preset-pdac:hover {
+  border-color: var(--color-pdac);
+  color: var(--color-pdac-light);
+}
+
+.btn-preset.preset-normal:hover {
+  border-color: var(--color-normal);
+  color: var(--color-normal-light);
+}
 
 /* Tabs Navigation */
 .tabs-nav {
@@ -671,8 +732,15 @@ button {
 }
 
 @keyframes fadeIn {
-  from { opacity: 0; transform: translateY(3px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* ==========================================================================
@@ -1350,10 +1418,25 @@ span[id*="time"] {
   font-family: var(--font-mono);
 }
 
-.badge-brca { background: var(--color-brca-subtle); color: var(--color-brca-light); }
-.badge-luad { background: var(--color-luad-subtle); color: var(--color-luad-light); }
-.badge-pdac { background: var(--color-pdac-subtle); color: var(--color-pdac-light); }
-.badge-normal { background: var(--color-normal-subtle); color: var(--color-normal-light); }
+.badge-brca {
+  background: var(--color-brca-subtle);
+  color: var(--color-brca-light);
+}
+
+.badge-luad {
+  background: var(--color-luad-subtle);
+  color: var(--color-luad-light);
+}
+
+.badge-pdac {
+  background: var(--color-pdac-subtle);
+  color: var(--color-pdac-light);
+}
+
+.badge-normal {
+  background: var(--color-normal-subtle);
+  color: var(--color-normal-light);
+}
 
 .cell-match-pct {
   font-family: var(--font-mono);
@@ -1417,8 +1500,13 @@ span[id*="time"] {
   border-radius: 50%;
 }
 
-.leg-patient { background: var(--primary); }
-.leg-ref { background: var(--color-pdac); }
+.leg-patient {
+  background: var(--primary);
+}
+
+.leg-ref {
+  background: var(--color-pdac);
+}
 
 /* Driver Cards */
 .driver-cards-list {
@@ -1782,8 +1870,15 @@ span[id*="time"] {
 }
 
 @keyframes slideToast {
-  from { opacity: 0; transform: translateY(8px) scale(0.95); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
 /* Footer */
@@ -1915,12 +2010,23 @@ span[id*="time"] {
 }
 
 @keyframes boot-radar-spin {
-  to { transform: rotate(360deg); }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 @keyframes boot-icon-pulse {
-  0%, 100% { transform: scale(1); box-shadow: 0 0 20px rgba(14, 165, 233, 0.4); }
-  50% { transform: scale(1.06); box-shadow: 0 0 32px rgba(56, 189, 248, 0.7); }
+
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 20px rgba(14, 165, 233, 0.4);
+  }
+
+  50% {
+    transform: scale(1.06);
+    box-shadow: 0 0 32px rgba(56, 189, 248, 0.7);
+  }
 }
 
 .boot-badge {
@@ -1950,8 +2056,15 @@ span[id*="time"] {
 }
 
 @keyframes boot-dot-blink {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.3; }
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.3;
+  }
 }
 
 .boot-title {
@@ -2045,38 +2158,50 @@ span[id*="time"] {
   color: #fda4af;
   border: 1px solid rgba(244, 63, 94, 0.35);
 }
-.boot-pill.pill-brca .boot-dot { background: #f43f5e; }
+
+.boot-pill.pill-brca .boot-dot {
+  background: #f43f5e;
+}
 
 .boot-pill.pill-luad {
   background: rgba(249, 115, 22, 0.12);
   color: #fdba74;
   border: 1px solid rgba(249, 115, 22, 0.35);
 }
-.boot-pill.pill-luad .boot-dot { background: #f97316; }
+
+.boot-pill.pill-luad .boot-dot {
+  background: #f97316;
+}
 
 .boot-pill.pill-pdac {
   background: rgba(168, 85, 247, 0.12);
   color: #d8b4fe;
   border: 1px solid rgba(168, 85, 247, 0.35);
 }
-.boot-pill.pill-pdac .boot-dot { background: #a855f7; }
+
+.boot-pill.pill-pdac .boot-dot {
+  background: #a855f7;
+}
 
 .boot-pill.pill-kras {
   background: rgba(14, 165, 233, 0.12);
   color: #7dd3fc;
   border: 1px solid rgba(14, 165, 233, 0.35);
 }
-.boot-pill.pill-kras .boot-dot { background: #0ea5e9; }
+
+.boot-pill.pill-kras .boot-dot {
+  background: #0ea5e9;
+}
 
 /* ==========================================================================
    SOOTHING MOBILE-ONLY UI DESIGN SYSTEM (≤ 768px & ≤ 480px)
    Buttery Smooth Ergonomics, Clean Panels, 48px Touch Targets
    ========================================================================== */
 @media (max-width: 768px) {
-  /* 1. Native Touch Scrolling Foundation (eliminates trapped scroll & bounce glitches) */
-  html, body {
-    overflow-x: clip !important;
-    max-width: 100% !important;
+
+  /* 1. Pure Native Document Scrolling (never trap html/body with overflow rules) */
+  html,
+  body {
     -webkit-tap-highlight-color: transparent;
   }
 
@@ -2214,6 +2339,7 @@ span[id*="time"] {
   .panel {
     padding: 16px 14px !important;
     border-radius: 16px !important;
+    height: auto !important;
   }
 
   .panel-title {
@@ -2298,7 +2424,6 @@ span[id*="time"] {
   .slider-item,
   .gene-slider-row {
     padding: 10px 8px !important;
-    touch-action: pan-y !important;
   }
 
   .gene-range-slider,
@@ -2398,5 +2523,3 @@ span[id*="time"] {
     flex-shrink: 0 !important;
   }
 }
-
-

@@ -159,8 +159,7 @@
     }
 
     html {
-      overflow-x: clip;
-      max-width: 100%;
+      height: auto;
     }
 
     body {
@@ -168,10 +167,7 @@
       background-color: var(--bg-base);
       color: var(--text-primary);
       min-height: 100vh;
-      max-width: 100%;
-      overflow-x: clip;
       line-height: 1.55;
-      position: relative;
     }
 
     /* Ambient Animated Background Mesh & Aurora */
@@ -229,7 +225,7 @@
 
     .ambient-background {
       position: fixed;
-      inset: -120px;
+      inset: 0;
       pointer-events: none;
       z-index: 0;
       background: 
@@ -320,12 +316,14 @@
     .portal-container {
       position: relative;
       z-index: 1;
+      width: 100%;
       max-width: 1280px;
       margin: 0 auto;
       padding: 24px 28px 60px;
       display: flex;
       flex-direction: column;
       gap: 38px;
+      overflow-x: clip;
     }
 
     /* ==========================================================================
@@ -1416,9 +1414,8 @@
        Buttery Smooth Physics, Calming Ergonomics, Soft Glassmorphism, 60fps Touch
        ========================================================================== */
     @media (max-width: 768px) {
-      /* 1. Native Touch Scrolling Foundation (no trapped scroll containers or smooth-scroll fighting) */
+      /* 1. Pure Native Document Scrolling (never trap html/body with overflow or scroll-behavior) */
       html, body {
-        overflow-x: clip !important;
         -webkit-tap-highlight-color: transparent;
       }
 
@@ -1983,8 +1980,8 @@
         margin: 0 auto !important;
         max-width: 440px !important;
         background: rgba(6, 10, 20, 0.96) !important;
-        backdrop-filter: blur(12px) !important;
-        -webkit-backdrop-filter: blur(12px) !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
         border: 1px solid rgba(255, 255, 255, 0.14) !important;
         box-shadow: 0 12px 32px -4px rgba(0, 0, 0, 0.9), 0 0 18px rgba(14, 165, 233, 0.14) !important;
         border-radius: 9999px !important;
@@ -2569,7 +2566,6 @@
           <span>Open Examiner Demo Guide</span>
         </a>
       </div>
-      </div>
     </section>
 
     
@@ -2765,6 +2761,11 @@
       if (e.key === 'Escape') {
         closeComparisonModal();
       }
+    });
+
+    window.addEventListener('pageshow', () => {
+      document.body.style.overflow = '';
+      document.documentElement.style.overflow = '';
     });
   </script>
 

@@ -130,7 +130,7 @@ export default function App() {
   }, [threshold, dataset]);
 
   return (
-    <div className="min-h-screen bg-[#070b14] text-slate-100 font-sans flex flex-col selection:bg-cyan-500 selection:text-slate-950 relative overflow-x-clip">
+    <div className="min-h-screen bg-[#070b14] text-slate-100 font-sans flex flex-col selection:bg-cyan-500 selection:text-slate-950 relative">
       {/* Background Animation Canvas */}
       <QuantumBackgroundCanvas />
 
@@ -139,7 +139,7 @@ export default function App() {
       <Header activeTab={activeTab} setActiveTab={setActiveTab} threshold={threshold} />
 
       {/* Main Content Area */}
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 relative z-10">
+      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 relative z-10 overflow-x-clip">
         {/* Patient Inference Tab is kept mounted with display styling so inputs, focus, and localhost payloads are never lost */}
         <div style={{ display: activeTab === "inference" ? "block" : "none" }}>
           <ClinicalInferenceTab

@@ -270,7 +270,16 @@ function renderGeneSliders() {
   renderGroup(DOM.pdacSliders, GENE_CONFIGS.pdac);
   renderGroup(DOM.univSliders, GENE_CONFIGS.universal);
 
-  // Bind live synchronization for all 15 genes
+  // Bind live synchronization for all 15 genes (throttled evaluation to prevent scroll/UI freeze)
+  let sliderMatchTimer = null;
+  const scheduleCancerMatch = () => {
+    if (sliderMatchTimer) return;
+    sliderMatchTimer = setTimeout(() => {
+      sliderMatchTimer = null;
+      runCancerMatch();
+    }, 50);
+  };
+
   ALL_GENES.forEach(g => {
     const rangeInput = document.getElementById(`range-${g.id}`);
     const numInput = document.getElementById(`num-${g.id}`);
@@ -309,13 +318,24 @@ function renderGeneSliders() {
         }
       }
 
-      // Automatically re-evaluate for seamless real-time responsiveness
-      runCancerMatch();
+      // Throttled re-evaluation keeps mobile touch & scroll responsive
+      scheduleCancerMatch();
     };
 
     rangeInput.addEventListener("input", (e) => updateGeneVal(e.target.value, "range"));
+    rangeInput.addEventListener("change", () => {
+      if (sliderMatchTimer) {
+        clearTimeout(sliderMatchTimer);
+        sliderMatchTimer = null;
+      }
+      runCancerMatch();
+    });
     numInput.addEventListener("input", (e) => updateGeneVal(e.target.value, "numInput"));
     numInput.addEventListener("change", (e) => {
+      if (sliderMatchTimer) {
+        clearTimeout(sliderMatchTimer);
+        sliderMatchTimer = null;
+      }
       const parsed = parseFloat(e.target.value);
       const clamped = isNaN(parsed) ? g.normalMean : Math.max(0, Math.min(15, parsed));
       patientState.genes[g.id] = clamped;
