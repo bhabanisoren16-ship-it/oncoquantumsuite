@@ -21,8 +21,19 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, setActiveTab, thresho
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           {/* Brand & Mission */}
           <div className="flex items-center space-x-3">
-            <div className="h-10 w-10 shrink-0 rounded-xl bg-gradient-to-tr from-cyan-600 via-sky-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-sky-500/20 ring-1 ring-white/20">
-              <Atom className="h-6 w-6 text-white animate-pulse" />
+            <div className="h-11 w-11 shrink-0 rounded-xl bg-[#02040a] flex items-center justify-center shadow-lg shadow-purple-500/25 ring-1 ring-purple-400/40 overflow-hidden">
+              <img
+                src="/assets/logo-quantumpancreas.jpg"
+                alt="QuantumPancreas AI Logo"
+                className="h-full w-full object-cover scale-125"
+                onError={(e) => {
+                  const target = e.currentTarget;
+                  if (!target.dataset.fallback) {
+                    target.dataset.fallback = "1";
+                    target.src = "./assets/logo-quantumpancreas.jpg";
+                  }
+                }}
+              />
             </div>
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">

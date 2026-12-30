@@ -180,6 +180,16 @@ try {
     const rootAssetsDir = path.join(projectRoot, 'assets');
 
     if (!fs.existsSync(rootAssetsDir)) fs.mkdirSync(rootAssetsDir, { recursive: true });
+    if (!fs.existsSync(qmlAssetsDir)) fs.mkdirSync(qmlAssetsDir, { recursive: true });
+
+    // Preserve and sync hyper-realistic logo image assets into both assets/ and qml/assets/
+    ['logo-oncoquantum.jpg', 'logo-oncoscan.jpg', 'logo-quantumpancreas.jpg'].forEach(logoFile => {
+      const srcRoot = path.join(rootAssetsDir, logoFile);
+      const destQml = path.join(qmlAssetsDir, logoFile);
+      if (fs.existsSync(srcRoot)) {
+        try { fs.copyFileSync(srcRoot, destQml); } catch (e) {}
+      }
+    });
 
     if (fs.existsSync(qmlAssetsDir) && jsMatch && cssMatch) {
       const activeJsFullPath = path.join(qmlAssetsDir, jsFile);
