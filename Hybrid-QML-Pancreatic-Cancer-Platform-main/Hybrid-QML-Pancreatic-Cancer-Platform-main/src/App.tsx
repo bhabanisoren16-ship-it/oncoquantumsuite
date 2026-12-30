@@ -130,7 +130,13 @@ export default function App() {
   }, [threshold, dataset]);
 
   return (
-    <div className="min-h-screen bg-[#070b14] text-slate-100 font-sans flex flex-col selection:bg-cyan-500 selection:text-slate-950 relative">
+    <div
+      className="min-h-screen bg-[#070b14] text-slate-100 font-sans flex flex-col selection:bg-cyan-500 selection:text-slate-950 relative"
+      style={{
+        backgroundImage:
+          "radial-gradient(circle at 12% 14%, rgba(6, 182, 212, 0.16) 0%, transparent 42%), radial-gradient(circle at 88% 18%, rgba(168, 85, 247, 0.16) 0%, transparent 44%), radial-gradient(circle at 50% 88%, rgba(16, 185, 129, 0.08) 0%, transparent 50%)",
+      }}
+    >
       {/* Background Animation Canvas */}
       <QuantumBackgroundCanvas />
 

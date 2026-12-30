@@ -262,13 +262,13 @@ Urgent Oncology Pathway:
   return (
     <div className="space-y-6">
       {/* Header & Clinical Sample Buttons */}
-      <div className="bg-[#0b101d] border border-slate-800 rounded-xl p-5 shadow-2xl relative z-10 space-y-4">
+      <div className="bg-[#0b101d] border border-slate-800 border-t-2 border-t-cyan-400/70 rounded-xl p-5 shadow-2xl relative z-10 space-y-4">
         <div>
           <div className="flex items-center space-x-2 text-cyan-400 text-xs font-mono mb-1">
             <Stethoscope className="h-4 w-4" />
             <span>POINT-OF-CARE RISK STRATIFICATION</span>
           </div>
-          <h2 className="text-xl font-bold text-slate-100">
+          <h2 className="text-xl font-bold bg-gradient-to-r from-white via-cyan-100 to-violet-300 bg-clip-text text-transparent">
             Patient Biomarker Inference & AI Oncology Decision Support
           </h2>
           <p className="text-slate-300 text-sm mt-1 max-w-4xl leading-relaxed">
@@ -281,35 +281,35 @@ Urgent Oncology Pathway:
           <span className="text-xs text-slate-400 font-mono uppercase tracking-wide mr-1">Load Archetype:</span>
           <button
             onClick={() => loadArchetype("healthy")}
-            className="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-950 hover:bg-slate-800 text-emerald-400 border border-slate-800 transition"
+            className="px-3 py-1.5 rounded-lg text-xs font-medium bg-emerald-950/60 hover:bg-emerald-900/70 text-emerald-300 border border-emerald-500/45 transition"
           >
             Healthy Control
           </button>
           <button
             onClick={() => loadArchetype("default")}
-            className="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-950 hover:bg-slate-800 text-slate-200 border border-slate-800 transition"
+            className="px-3 py-1.5 rounded-lg text-xs font-medium bg-cyan-950/55 hover:bg-cyan-900/65 text-cyan-200 border border-cyan-500/40 transition"
             title="Reset patient assay to standard baseline values"
           >
             Default Baseline
           </button>
           <button
             onClick={() => loadArchetype("benign")}
-            className="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-950 hover:bg-slate-800 text-amber-400 border border-slate-800 transition"
+            className="px-3 py-1.5 rounded-lg text-xs font-medium bg-amber-950/60 hover:bg-amber-900/70 text-amber-300 border border-amber-500/45 transition"
           >
             Chronic Pancreatitis
           </button>
           <button
             onClick={() => loadArchetype("early_pdac")}
-            className="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-950 hover:bg-slate-800 text-rose-400 border border-slate-800 transition"
+            className="px-3 py-1.5 rounded-lg text-xs font-medium bg-rose-950/60 hover:bg-rose-900/70 text-rose-300 border border-rose-500/45 transition"
           >
             Early PDAC
           </button>
           <button
             onClick={() => loadArchetype("lewis_neg")}
-            className="px-3 py-1.5 rounded-lg text-xs font-medium bg-gradient-to-r from-purple-950 to-indigo-950 hover:from-purple-900 hover:to-indigo-900 text-purple-200 border border-purple-600/60 transition flex items-center gap-1.5 shadow-sm"
+            className="px-3 py-1.5 rounded-lg text-xs font-medium bg-gradient-to-r from-purple-700/60 to-indigo-700/60 hover:from-purple-600/70 hover:to-indigo-600/70 text-purple-100 border border-purple-400/60 transition flex items-center gap-1.5 shadow-sm shadow-purple-900/40"
             title="Blood CA 19-9 is falsely negative, but urine markers reveal cancer"
           >
-            <Sparkles className="h-3.5 w-3.5 text-purple-300" />
+            <Sparkles className="h-3.5 w-3.5 text-purple-200" />
             <span>Lewis-Negative Rescue</span>
           </button>
         </div>
@@ -318,7 +318,7 @@ Urgent Oncology Pathway:
       {/* Main Grid: Inputs on Left, Quantum Predictions & AI Report on Right */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Left Column: Biomarker Laboratory Controls (5 Cols) */}
-        <div className="lg:col-span-5 bg-[#0b101d] border border-slate-800 rounded-xl p-5 space-y-5 shadow-2xl relative z-10">
+        <div className="lg:col-span-5 bg-[#0b101d] border border-slate-800 border-t-2 border-t-sky-400/70 rounded-xl p-5 space-y-5 shadow-2xl relative z-10">
           <div className="flex items-center justify-between pb-3 border-b border-slate-800 gap-2">
             <h3 className="text-sm font-semibold text-slate-100 flex items-center gap-2">
               <User className="h-4 w-4 text-cyan-400" />
@@ -833,7 +833,7 @@ Urgent Oncology Pathway:
         {/* Right Column: Quantum Decision Card & Gemini Report (7 Cols) */}
         <div className="lg:col-span-7 space-y-6">
           {/* Quantum Prediction Gauge & Diagnostic Card */}
-          <div className="bg-[#0b101d] border border-slate-800 rounded-xl p-5 shadow-2xl relative z-10">
+          <div className="bg-[#0b101d] border border-slate-800 border-t-2 border-t-purple-400/75 rounded-xl p-5 shadow-2xl relative z-10">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-800">
               <div>
                 <h3 className="text-sm font-semibold text-slate-100 flex items-center gap-1.5">
