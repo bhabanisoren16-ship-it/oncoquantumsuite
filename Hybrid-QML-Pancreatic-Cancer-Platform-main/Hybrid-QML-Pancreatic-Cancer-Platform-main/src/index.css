@@ -37,22 +37,49 @@
   animation: none !important;
 }
 
-/* Ensure all cards, diagnostic panels, and input boxes are 100% solid/opaque so background animation NEVER bleeds inside them */
+/* Ensure all cards, diagnostic panels, and input boxes have crisp contrast against obsidian background */
 .bg-slate-900\/70,
 .bg-slate-900,
 .panel-card-solid {
-  background-color: #0b101d !important;
+  background-color: #0e1628 !important;
   position: relative;
   z-index: 10;
-  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.55), 0 8px 10px -6px rgba(0, 0, 0, 0.5);
 }
 
 .bg-slate-950\/60,
 .bg-slate-950,
 .panel-inner-solid {
-  background-color: #060913 !important;
+  background-color: #090f1d !important;
   position: relative;
   z-index: 10;
+}
+
+/* Global high-clarity text & border visibility upgrades for QuantumPancreas QML */
+.text-slate-300 {
+  color: #f1f5f9 !important;
+}
+
+.text-slate-400 {
+  color: #cbd5e1 !important;
+}
+
+.text-slate-500 {
+  color: #94a3b8 !important;
+}
+
+.border-slate-800,
+.border-slate-800\/80 {
+  border-color: rgba(148, 163, 184, 0.24) !important;
+}
+
+.border-slate-700,
+.border-slate-700\/80 {
+  border-color: rgba(148, 163, 184, 0.34) !important;
+}
+
+input[type="range"] {
+  accent-color: #22d3ee;
 }
 
 /* Completely hide scrollbars across all browsers while preserving scroll */
