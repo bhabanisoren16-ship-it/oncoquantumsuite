@@ -50,30 +50,30 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, setActiveTab, thresho
             </div>
           </div>
 
-          {/* Quick Metrics Badge */}
+          {/* Quick Status & Navigation (Ordered: Status → Metric → Navigation) */}
           <div className="flex flex-wrap items-center gap-2 text-xs">
-            <a
-              href="../"
-              className="bg-indigo-950/70 hover:bg-indigo-900/90 text-indigo-300 hover:text-indigo-100 border border-indigo-700/60 px-2.5 py-1.5 rounded-lg flex items-center space-x-1.5 transition-all shadow-sm"
-              title="Return to Unified Oncology Suite Portal"
-            >
-              <span className="font-semibold text-indigo-200">⬡ Suite Portal</span>
-            </a>
-            <a
-              href="../oncoscan.html"
-              className="bg-slate-900/90 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-700/80 px-2.5 py-1.5 rounded-lg flex items-center space-x-1.5 transition-all shadow-sm"
-              title="Launch OncoScan AI Genomic Platform"
-            >
-              <span>⇄ OncoScan AI</span>
-            </a>
+            <div className="bg-slate-900/90 border border-emerald-500/30 px-3 py-1.5 rounded-lg flex items-center space-x-2 text-emerald-300">
+              <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.85)] shrink-0" />
+              <span className="font-medium">Simulator Ready</span>
+            </div>
             <div className="bg-slate-900/90 border border-slate-800 px-3 py-1.5 rounded-lg flex items-center space-x-2">
               <span className="text-slate-400">Decision Threshold:</span>
               <span className="font-mono font-semibold text-cyan-400">{(threshold * 100).toFixed(0)}%</span>
             </div>
-            <div className="bg-slate-900/90 border border-slate-800 px-3 py-1.5 rounded-lg flex items-center space-x-1.5 text-emerald-400">
-              <span className="h-2 w-2 rounded-full bg-emerald-500 animate-ping" />
-              <span>Simulator Ready</span>
-            </div>
+            <a
+              href="../"
+              className="bg-indigo-950/70 hover:bg-indigo-900/90 text-indigo-200 hover:text-white border border-indigo-600/60 px-2.5 py-1.5 rounded-lg flex items-center space-x-1.5 transition-all shadow-sm"
+              title="Return to Unified Oncology Suite Portal"
+            >
+              <span className="font-semibold">⬡ Suite Portal</span>
+            </a>
+            <a
+              href="../oncoscan.html"
+              className="bg-slate-900/90 hover:bg-slate-800 text-cyan-300 hover:text-cyan-200 border border-cyan-500/40 px-2.5 py-1.5 rounded-lg flex items-center space-x-1.5 transition-all shadow-sm"
+              title="Launch OncoScan AI Genomic Platform"
+            >
+              <span>⇄ OncoScan AI</span>
+            </a>
           </div>
         </div>
 

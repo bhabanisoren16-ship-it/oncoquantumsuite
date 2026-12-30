@@ -262,58 +262,56 @@ Urgent Oncology Pathway:
   return (
     <div className="space-y-6">
       {/* Header & Clinical Sample Buttons */}
-      <div className="bg-[#0b101d] border border-slate-800 rounded-xl p-5 shadow-2xl relative z-10">
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-          <div>
-            <div className="flex items-center space-x-2 text-cyan-400 text-xs font-mono mb-1">
-              <Stethoscope className="h-4 w-4" />
-              <span>POINT-OF-CARE RISK STRATIFICATION</span>
-            </div>
-            <h2 className="text-xl font-bold text-slate-100">
-              Patient Biomarker Inference & AI Oncology Decision Support
-            </h2>
-            <p className="text-slate-300 text-sm mt-1 max-w-2xl leading-relaxed">
-              Input laboratory urinary biomarker assay concentrations to obtain instant Quantum VQC posterior malignancy probabilities and generate an evidence-based clinical reasoning report using Google Gemini 3.8 Flash.
-            </p>
+      <div className="bg-[#0b101d] border border-slate-800 rounded-xl p-5 shadow-2xl relative z-10 space-y-4">
+        <div>
+          <div className="flex items-center space-x-2 text-cyan-400 text-xs font-mono mb-1">
+            <Stethoscope className="h-4 w-4" />
+            <span>POINT-OF-CARE RISK STRATIFICATION</span>
           </div>
+          <h2 className="text-xl font-bold text-slate-100">
+            Patient Biomarker Inference & AI Oncology Decision Support
+          </h2>
+          <p className="text-slate-300 text-sm mt-1 max-w-4xl leading-relaxed">
+            Input laboratory urinary biomarker assay concentrations to obtain instant Quantum VQC posterior malignancy probabilities and generate an evidence-based clinical reasoning report using Google Gemini 3.8 Flash.
+          </p>
+        </div>
 
-          {/* Quick Archetype Loaders */}
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs text-slate-400 font-mono">Load Archetype:</span>
-            <button
-              onClick={() => loadArchetype("default")}
-              className="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-950 hover:bg-slate-800 text-slate-300 border border-slate-800 transition"
-              title="Reset patient assay to standard baseline values"
-            >
-              Default Baseline
-            </button>
-            <button
-              onClick={() => loadArchetype("healthy")}
-              className="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-950 hover:bg-slate-800 text-emerald-400 border border-slate-800 transition"
-            >
-              Healthy Control
-            </button>
-            <button
-              onClick={() => loadArchetype("benign")}
-              className="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-950 hover:bg-slate-800 text-amber-400 border border-slate-800 transition"
-            >
-              Chronic Pancreatitis
-            </button>
-            <button
-              onClick={() => loadArchetype("early_pdac")}
-              className="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-950 hover:bg-slate-800 text-rose-400 border border-slate-800 transition"
-            >
-              Early PDAC
-            </button>
-            <button
-              onClick={() => loadArchetype("lewis_neg")}
-              className="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-gradient-to-r from-purple-950 to-indigo-950 hover:from-purple-900 hover:to-indigo-900 text-purple-300 border border-purple-700/60 transition flex items-center gap-1 shadow-sm"
-              title="Blood CA 19-9 is falsely negative, but urine markers reveal cancer"
-            >
-              <Sparkles className="h-3 w-3 text-purple-400" />
-              <span>Lewis-Negative Rescue</span>
-            </button>
-          </div>
+        {/* Quick Archetype Loaders (Ordered by Clinical Severity: Healthy → Baseline → Chronic → Early PDAC → Rescue) */}
+        <div className="flex flex-wrap items-center gap-2 pt-3.5 border-t border-slate-800">
+          <span className="text-xs text-slate-400 font-mono uppercase tracking-wide mr-1">Load Archetype:</span>
+          <button
+            onClick={() => loadArchetype("healthy")}
+            className="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-950 hover:bg-slate-800 text-emerald-400 border border-slate-800 transition"
+          >
+            Healthy Control
+          </button>
+          <button
+            onClick={() => loadArchetype("default")}
+            className="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-950 hover:bg-slate-800 text-slate-200 border border-slate-800 transition"
+            title="Reset patient assay to standard baseline values"
+          >
+            Default Baseline
+          </button>
+          <button
+            onClick={() => loadArchetype("benign")}
+            className="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-950 hover:bg-slate-800 text-amber-400 border border-slate-800 transition"
+          >
+            Chronic Pancreatitis
+          </button>
+          <button
+            onClick={() => loadArchetype("early_pdac")}
+            className="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-950 hover:bg-slate-800 text-rose-400 border border-slate-800 transition"
+          >
+            Early PDAC
+          </button>
+          <button
+            onClick={() => loadArchetype("lewis_neg")}
+            className="px-3 py-1.5 rounded-lg text-xs font-medium bg-gradient-to-r from-purple-950 to-indigo-950 hover:from-purple-900 hover:to-indigo-900 text-purple-200 border border-purple-600/60 transition flex items-center gap-1.5 shadow-sm"
+            title="Blood CA 19-9 is falsely negative, but urine markers reveal cancer"
+          >
+            <Sparkles className="h-3.5 w-3.5 text-purple-300" />
+            <span>Lewis-Negative Rescue</span>
+          </button>
         </div>
       </div>
 
